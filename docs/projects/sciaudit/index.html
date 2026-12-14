@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SciAudit · Владимир Гаранин</title>
-<meta name="description" content="Из 12 научных утверждений агент с поиском по тексту статьи верно оценил 9. Та же языковая модель за один запрос справилась с 7.">
+<meta name="description" content="Сравнил два способа проверки научных утверждений. Агент с поиском по статье дал 9 верных ответов из 12, обычный запрос к той же модели — 7.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/projects/sciaudit/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/sciaudit/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/sciaudit/">
 <meta property="og:title" content="SciAudit · Владимир Гаранин">
-<meta property="og:description" content="Из 12 научных утверждений агент с поиском по тексту статьи верно оценил 9. Та же языковая модель за один запрос справилась с 7.">
+<meta property="og:description" content="Сравнил два способа проверки научных утверждений. Агент с поиском по статье дал 9 верных ответов из 12, обычный запрос к той же модели — 7.">
 <meta property="og:url" content="https://mahan1341.github.io/projects/sciaudit/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
 <h1>SciAudit</h1>
-<p>Я проверил 12 утверждений из двух научных статей. У каждого утверждения есть эталонная оценка и фрагменты, на которые она опирается. Это позволяет отдельно проверить вывод и его обоснование.</p>
+<p>В одном примере верхнюю границу разброса результатов на MMLU-Pro оценили в 10%. Агент нашёл значения 49,9% и 68,5%. Разница в 18,6 процентного пункта опровергала утверждение, но агент счёл его лишь слишком широким обобщением.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/LLM_proj/blob/main/report.md">Отчёт на GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/sciaudit.svg" alt="" width="480" height="250"><figcaption><strong>9 / 12</strong><span>Верные оценки утверждений</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Метод</div><h2>Вердикт совпал. А доказательство?</h2><p>В первом варианте модель получала статью и отвечала за один запрос. Во втором агент искал нужные абзацы и таблицы с помощью BM25, выдавал вердикт и перепроверял его на расширенном наборе фрагментов.</p><p>Обе системы использовали одну и ту же языковую модель. По первой статье я настраивал поиск. На второй оба подхода дали по пять правильных ответов из шести. Весь выигрыш по вердиктам пришёлся на первую статью.</p></div>
+<div><div class="kicker">Метод</div><h2>Поиск по тексту и таблицам</h2><p>Для 12 утверждений из двух статей я сравнил прямой запрос к модели с поиском через BM25. Во втором случае агент сначала отбирал абзацы и таблицы, затем проверял свой вывод по расширенному списку источников.</p><p>На первой статье я настраивал поиск. Там агент ответил верно в четырёх случаях из шести, а базовая модель в двух. На второй статье оба способа дали пять верных ответов из шести.</p></div>
 <aside><h3>Что сохранилось после изменений</h3><div class="bars"><div class="bar"><span>Вердикт</span><div aria-hidden="true"><i style="width:93.750%"></i></div><b>15 / 16</b></div><div class="bar"><span>Набор цитат</span><div aria-hidden="true"><i style="width:43.750%"></i></div><b>7 / 16</b></div></div><div class="tech">BM25 · Gemini</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Результат</div><p>После перефразирования утверждений или изменения вёрстки вердикт сохранился в 15 из 16 проверок. Те же фрагменты текста агент выбрал лишь в 7 случаях. Стабильность ответа и стабильность цитирования здесь заметно различаются.</p></section>
+<section class="outcome"><div class="kicker">Результат</div><p>Затем я менял формулировку утверждения или вёрстку статьи. В 15 из 16 проверок агент сохранил вердикт. Только в 7 случаях он сослался на тот же набор фрагментов.</p></section>
 <div class="following"><span>Следующий проект</span><a href="/projects/geo-satellites/">Geo Satellites <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Контакты</div>
-<h2>Связаться со мной</h2>
+<h2>Контакты</h2>
+<p>Живу в Иннополисе. Могу работать удалённо или в гибридном формате до 40 часов в неделю.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
 </footer>

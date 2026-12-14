@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camera calibration · Vladimir Garanin</title>
-<meta name="description" content="I measured a 67 mm object in five photos. Every estimate was slightly above the true length.">
+<meta name="description" content="I measured a 67 mm object in five photos. All five estimates came out high, with a mean relative error of 2.64%.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/camera/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/camera/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/camera/">
 <meta property="og:title" content="Camera calibration · Vladimir Garanin">
-<meta property="og:description" content="I measured a 67 mm object in five photos. Every estimate was slightly above the true length.">
+<meta property="og:description" content="I measured a 67 mm object in five photos. All five estimates came out high, with a mean relative error of 2.64%.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/camera/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
 <h1>Camera calibration</h1>
-<p>An object in a photo has a length in pixels. Converting that to millimetres requires camera parameters, the position of the plane and a known scale.</p>
+<p>A checkerboard with 30 mm squares appears next to the object in each photo. I used the board to establish scale and estimate the camera pose.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/cv-homework4/blob/main/REPORT.md">Report and measurements <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/camera.svg" alt="" width="480" height="250"><figcaption><strong>2.64%</strong><span>Mean relative length error</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>Can a photo double as a ruler?</h2><p>I calibrated a phone camera using a checkerboard with 30 mm squares. After filtering, 22 of 26 frames remained. Reprojection RMS error fell from 0.979 to 0.908 pixels.</p><p>For five other images, I estimated the camera pose with solvePnP. I measured the object on the checkerboard plane and compared the result with its known length of 67 mm.</p></div>
+<div><div class="kicker">Method</div><h2>From pixels to millimetres</h2><p>I photographed the board from different angles and calibrated the phone camera in OpenCV. Keeping 22 of the 26 frames reduced the RMS reprojection error from 0.979 to 0.908 pixels.</p><p>I used five other photos for the measurements. For each one I estimated the camera pose with solvePnP and measured the distance between the endpoints in the plane of the board.</p></div>
 <aside><h3>Relative error by frame</h3><div class="bars"><div class="bar"><span>01</span><div aria-hidden="true"><i style="width:52.750%"></i></div><b>2.11%</b></div><div class="bar"><span>02</span><div aria-hidden="true"><i style="width:59.000%"></i></div><b>2.36%</b></div><div class="bar"><span>03</span><div aria-hidden="true"><i style="width:76.000%"></i></div><b>3.04%</b></div><div class="bar"><span>04</span><div aria-hidden="true"><i style="width:72.500%"></i></div><b>2.90%</b></div><div class="bar"><span>05</span><div aria-hidden="true"><i style="width:69.750%"></i></div><b>2.79%</b></div></div><div class="tech">OpenCV · solvePnP</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>The estimates ranged from 68.41 to 69.04 mm. All five errors had the same sign. Testing other object lengths and more viewpoints would help establish whether the bias persists.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>The estimates ranged from 68.41 to 69.04 mm for a 67 mm object. All five overshot the true length. The mean relative error was 2.64%.</p></section>
 <div class="following"><span>Next project</span><a href="/en/projects/intercom/">Smart Intercom <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>

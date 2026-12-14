@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tatar Text Detoxification · Vladimir Garanin</title>
-<meta name="description" content="Lexical rules matched human rewrites more closely than mT5. I checked how often each method changed the original text.">
+<meta name="description" content="I compared mT5 with dictionary replacements on 600 Tatar sentences. The rules matched the words in human rewrites more closely.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/tatar/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/tatar/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/tatar/">
 <meta property="og:title" content="Tatar Text Detoxification · Vladimir Garanin">
-<meta property="og:description" content="Lexical rules matched human rewrites more closely than mT5. I checked how often each method changed the original text.">
+<meta property="og:description" content="I compared mT5 with dictionary replacements on 600 Tatar sentences. The rules matched the words in human rewrites more closely.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/tatar/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2025</div>
 <h1>Tatar Text Detoxification</h1>
-<p>For the AI-ZAMAN hackathon I trained a system to remove offensive phrases from Tatar text while preserving meaning. There were few paired examples for training.</p>
+<p>For the AI-ZAMAN hackathon I trained a model to remove offensive language from Tatar sentences. I needed pairs of sentences that expressed the same idea before and after the edit.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/tatar-text-detoxification">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/tatar.svg" alt="" width="480" height="250"><figcaption><strong>600</strong><span>Human rewrites</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>When do rules beat a transformer?</h2><p>I inserted offensive phrases into Tatar news sentences to create 200,000 synthetic pairs. I then fine-tuned mT5-small to recover the original sentences.</p><p>After the hackathon, human rewrites became available for the same 600 inputs. I compared the saved model outputs with rules, a hybrid method and copying the input unchanged.</p></div>
+<div><div class="kicker">Method</div><h2>Building 200,000 sentence pairs</h2><p>I inserted offensive phrases into sentences from Tatar news articles and used the original sentences as targets. I fine-tuned mT5-small on these synthetic pairs.</p><p>After the hackathon, human rewrites became available for the same 600 inputs I had saved predictions for. I measured token F1 for each method and included the unchanged input as a baseline.</p></div>
 <aside><h3>Token F1 against human rewrites</h3><div class="bars"><div class="bar"><span>Rules</span><div aria-hidden="true"><i style="width:76.920%"></i></div><b>0.7692</b></div><div class="bar"><span>Hybrid</span><div aria-hidden="true"><i style="width:76.850%"></i></div><b>0.7685</b></div><div class="bar"><span>Copy</span><div aria-hidden="true"><i style="width:76.470%"></i></div><b>0.7647</b></div><div class="bar"><span>mT5-small</span><div aria-hidden="true"><i style="width:70.950%"></i></div><b>0.7095</b></div></div><div class="tech">mT5 · XGBoost · Tatar2Vec</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>The rules changed 22.3% of sentences, compared with 88.5% for mT5. Copying the input scored 0.7647 token F1. Word overlap alone cannot establish whether a rewrite removes toxicity.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>The dictionary changed 22.3% of sentences and mT5 changed 88.5%. The rules scored 0.7692 token F1. Copying the text unchanged came close at 0.7647. A sentence can keep the offensive phrase and still match most of the reference words.</p></section>
 <div class="following"><span>Next project</span><a href="/en/projects/camera/">Camera calibration <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satellite segmentation · Vladimir Garanin</title>
-<meta name="description" content="A six-band satellite segmentation model reached a mean foreground IoU of 0.6212 on 11 validation pairs.">
+<meta name="description" content="I matched 53 satellite images to their masks using geographic coordinates. DeepLabV3+ reached 0.6212 mean foreground IoU on the 11 pairs I set aside.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/segmentation/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/segmentation/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/segmentation/">
 <meta property="og:title" content="Satellite segmentation · Vladimir Garanin">
-<meta property="og:description" content="A six-band satellite segmentation model reached a mean foreground IoU of 0.6212 on 11 validation pairs.">
+<meta property="og:description" content="I matched 53 satellite images to their masks using geographic coordinates. DeepLabV3+ reached 0.6212 mean foreground IoU on the 11 pairs I set aside.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/segmentation/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -33,22 +33,22 @@
 
 <div class="trail"><a href="/en/#projects"><span aria-hidden="true">←</span> All projects</a></div>
 <section class="case">
-<div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
+<div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2025</div>
 <h1>Satellite segmentation</h1>
-<p>I used geospatial metadata to match satellite images with masks from a hackathon archive. I could verify 53 pairs unambiguously.</p>
+<p>When I revisited this hackathon project, I had 152 masks in the archive. I used the geographic coordinates to find the corresponding satellite images and could verify 53 matches.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/Image-segmentation-hackathon">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/segmentation.svg" alt="" width="480" height="250"><figcaption><strong>0.6212</strong><span>Mean foreground IoU</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>How do you train on 42 satellite images?</h2><p>I set aside 11 pairs for validation and used the remaining 42 to estimate normalization statistics for each of the six bands. I applied the same rotations and flips to each image and its mask.</p><p>I adapted EfficientNet-B5 to six input channels and used it as the encoder in DeepLabV3+. I balanced the classes with an equal mix of Dice loss and weighted cross-entropy.</p></div>
+<div><div class="kicker">Method</div><h2>Selecting images and training the model</h2><p>Each image has six bands. I estimated normalization statistics from 42 training images and kept the other 11 for validation.</p><p>I adapted the EfficientNet-B5 encoder in DeepLabV3+ to accept all six bands. I rotated and flipped each mask along with its image. I gave Dice loss and class-weighted cross-entropy equal weight.</p></div>
 <aside><h3>IoU by class</h3><div class="bars"><div class="bar"><span>Background</span><div aria-hidden="true"><i style="width:86.700%"></i></div><b>0.8670</b></div><div class="bar"><span>Class 1</span><div aria-hidden="true"><i style="width:72.930%"></i></div><b>0.7293</b></div><div class="bar"><span>Class 2</span><div aria-hidden="true"><i style="width:51.310%"></i></div><b>0.5131</b></div></div><div class="tech">DeepLabV3+ · Rasterio</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>IoU was 0.2162 lower for the second foreground class than for the first. Including the background would have raised the average. I report the two foreground classes separately on this reconstructed sample.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>IoU was 0.7293 for the first foreground class and 0.5131 for the second. The model did best on background pixels. Including background would bring the mean to 0.7031. I report the foreground mean of 0.6212.</p></section>
 <div class="following"><span>Next project</span><a href="/en/projects/groundcheck/">GroundCheck <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>

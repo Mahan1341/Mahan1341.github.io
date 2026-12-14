@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Intercom · Владимир Гаранин</title>
-<meta name="description" content="Собрал прототип для эмулятора Android. Решение о совпадении лица опирается на несколько кадров подряд.">
+<meta name="description" content="Подключил ArcFace к видеопотоку из эмулятора Android. Прототип проверяет, совпадает ли лицо с образцом на нескольких кадрах подряд.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/projects/intercom/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/intercom/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/intercom/">
 <meta property="og:title" content="Smart Intercom · Владимир Гаранин">
-<meta property="og:description" content="Собрал прототип для эмулятора Android. Решение о совпадении лица опирается на несколько кадров подряд.">
+<meta property="og:description" content="Подключил ArcFace к видеопотоку из эмулятора Android. Прототип проверяет, совпадает ли лицо с образцом на нескольких кадрах подряд.">
 <meta property="og:url" content="https://mahan1341.github.io/projects/intercom/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
 <h1>Smart Intercom</h1>
-<p>В приложении домофона изображение поступает видеопотоком. Я собрал локальный прототип и проверил, как использовать серию кадров для сравнения с эталонной фотографией.</p>
+<p>У приложения домофона не было публичного API для работы с видео. Я запустил приложение в эмуляторе Android и получал кадры прямо из его окна.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/smart-intercom-face-unlock">Код на GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/intercom.svg" alt="" width="480" height="250"><figcaption><strong>ArcFace</strong><span>Модель распознавания лиц</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Метод</div><h2>Совпадает ли лицо на соседних кадрах?</h2><p>Кадры поступали из окна эмулятора. Для выделенного лица предобученная ArcFace в ONNX Runtime вычисляла числовое представление. Эталонное изображение обрабатывал тем же способом.</p><p>Сравнивал представления по косинусному сходству и проверял, повторяется ли совпадение на нескольких последовательных кадрах.</p></div>
+<div><div class="kicker">Метод</div><h2>Сравнение с эталонной фотографией</h2><p>Для распознавания я взял готовую модель ArcFace и запускал её через ONNX Runtime. На вход подавал область лица. На выходе получал вектор, который можно сравнить с вектором эталонной фотографии.</p><p>Для каждой пары векторов считал косинусное сходство. Прототип отмечал совпадение, только если оно повторялось на нескольких кадрах подряд.</p></div>
 <aside><h3>Обработка видеопотока</h3><ol><li>Кадры эмулятора</li><li>Представление лица</li><li>Сравнение по серии кадров</li></ol><div class="tech">ArcFace · ONNX Runtime</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Результат</div><p>Прототип проверял в эмуляторе. Частоту ложных совпадений отдельно не измерял. Эталонная фотография и снимки интерфейса остаются локальными.</p></section>
+<section class="outcome"><div class="kicker">Результат</div><p>Я проверил работу прототипа в эмуляторе. Частоту ложных совпадений отдельно не измерял. Фотографии и снимки интерфейса в репозиторий не загружал.</p></section>
 <div class="following"><span>Следующий проект</span><a href="/projects/ozon/">Ozon E-CUP Students <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Контакты</div>
-<h2>Связаться со мной</h2>
+<h2>Контакты</h2>
+<p>Живу в Иннополисе. Могу работать удалённо или в гибридном формате до 40 часов в неделю.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
 </footer>

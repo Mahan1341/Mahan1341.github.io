@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geo Satellites · Владимир Гаранин</title>
-<meta name="description" content="Собрал ансамбль из четырёх моделей для классификации спутниковых снимков по 20 классам.">
+<meta name="description" content="Дообучил четыре модели для классификации спутниковых снимков. Для трёх из них усреднил прогнозы по нескольким поворотам одного снимка.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/projects/geo-satellites/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/geo-satellites/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/geo-satellites/">
 <meta property="og:title" content="Geo Satellites · Владимир Гаранин">
-<meta property="og:description" content="Собрал ансамбль из четырёх моделей для классификации спутниковых снимков по 20 классам.">
+<meta property="og:description" content="Дообучил четыре модели для классификации спутниковых снимков. Для трёх из них усреднил прогнозы по нескольким поворотам одного снимка.">
 <meta property="og:url" content="https://mahan1341.github.io/projects/geo-satellites/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
 <h1>Geo Satellites</h1>
-<p>Один и тот же участок местности можно увидеть под разными углами. В учебном соревновании по классификации я проверял несколько поворотов одного снимка перед объединением прогнозов.</p>
+<p>На учебном соревновании Kaggle нужно было отнести каждый спутниковый снимок к одному из 20 классов. Я объединил две ResNet101 с InceptionV3 и VGG16-BN.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/geo-satellite-classification">Код на GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/geo-satellites.svg" alt="" width="480" height="250"><figcaption><strong>5 698</strong><span>Снимки для обучения</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Метод</div><h2>Что меняется при повороте снимка?</h2><p>На двух GPU дообучил две ResNet101 с разными значениями seed, InceptionV3 и VGG16-BN. Для InceptionV3 и ResNet101 усреднял вероятности по поворотам. Для VGG16-BN использовал один вариант снимка.</p><p>После выбора конфигурации объединил 4 999 обучающих снимков и 699 валидационных для финального обучения. Итоговый прогноз получил как взвешенную сумму вероятностей четырёх моделей.</p></div>
+<div><div class="kicker">Метод</div><h2>Сколько раз повернуть снимок</h2><p>Для первой ResNet101 я использовал два положения снимка, для второй и InceptionV3 по четыре. VGG16-BN получала только исходное изображение.</p><p>Сначала усреднил вероятности классов по поворотам внутри каждой модели, затем объединил прогнозы четырёх моделей. Наибольший вес получила вторая ResNet101.</p></div>
 <aside><h3>Веса моделей в ансамбле</h3><div class="bars"><div class="bar"><span>ResNet101 · 42</span><div aria-hidden="true"><i style="width:15.300%"></i></div><b>15,3%</b></div><div class="bar"><span>ResNet101 · 1337</span><div aria-hidden="true"><i style="width:35.700%"></i></div><b>35,7%</b></div><div class="bar"><span>InceptionV3</span><div aria-hidden="true"><i style="width:34.000%"></i></div><b>34%</b></div><div class="bar"><span>VGG16-BN</span><div aria-hidden="true"><i style="width:15.000%"></i></div><b>15%</b></div></div><div class="tech">ResNet101 · InceptionV3 · VGG16-BN</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Результат</div><p>В опубликованном ноутбуке все размеченные снимки идут в финальное обучение. Поэтому по нему можно проверить состав ансамбля и процедуру прогноза, но нельзя независимо оценить точность на этих же снимках.</p></section>
+<section class="outcome"><div class="kicker">Результат</div><p>После выбора параметров я добавил к 4 999 обучающим снимкам 699 проверочных и заново обучил ансамбль на двух GPU. В опубликованном ноутбуке все 5 698 размеченных снимков участвуют в обучении, поэтому отдельной оценки точности для этого запуска нет.</p></section>
 <div class="following"><span>Следующий проект</span><a href="/projects/hidden-pairs/">Hidden Pairs <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Контакты</div>
-<h2>Связаться со мной</h2>
+<h2>Контакты</h2>
+<p>Живу в Иннополисе. Могу работать удалённо или в гибридном формате до 40 часов в неделю.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
 </footer>

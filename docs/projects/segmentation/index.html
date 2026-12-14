@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сегментация снимков · Владимир Гаранин</title>
-<meta name="description" content="Обучил DeepLabV3+ на шестиканальных спутниковых снимках. Средний IoU по двум классам без фона составил 0,6212 на 11 парах снимков и масок.">
+<meta name="description" content="По геопривязке восстановил 53 пары снимков и масок. Обучил DeepLabV3+ на 42 парах, на остальных 11 получил средний IoU 0,6212 без учёта фона.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/projects/segmentation/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/segmentation/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/segmentation/">
 <meta property="og:title" content="Сегментация снимков · Владимир Гаранин">
-<meta property="og:description" content="Обучил DeepLabV3+ на шестиканальных спутниковых снимках. Средний IoU по двум классам без фона составил 0,6212 на 11 парах снимков и масок.">
+<meta property="og:description" content="По геопривязке восстановил 53 пары снимков и масок. Обучил DeepLabV3+ на 42 парах, на остальных 11 получил средний IoU 0,6212 без учёта фона.">
 <meta property="og:url" content="https://mahan1341.github.io/projects/segmentation/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -33,22 +33,22 @@
 
 <div class="trail"><a href="/#projects"><span aria-hidden="true">←</span> Все проекты</a></div>
 <section class="case">
-<div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
+<div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2025</div>
 <h1>Сегментация снимков</h1>
-<p>В архиве хакатона сохранились снимки и маски. Чтобы повторить эксперимент, я сопоставил их по геопривязке. Однозначно удалось восстановить 53 пары.</p>
+<p>Когда я вернулся к проекту с хакатона, в архиве осталось 152 маски. Сначала пришлось выяснить, к каким снимкам они относятся. По координатам удалось однозначно сопоставить 53 пары.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/Image-segmentation-hackathon">Код на GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/segmentation.svg" alt="" width="480" height="250"><figcaption><strong>0,6212</strong><span>Средний IoU без фона</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Метод</div><h2>Как обучить модель на 42 снимках?</h2><p>Оставил 11 пар для проверки. По остальным 42 рассчитал параметры нормализации для каждого из шести каналов. При обучении поворачивал и отражал снимки вместе с масками.</p><p>Адаптировал EfficientNet-B5 к шести входным каналам и использовал его в DeepLabV3+. Чтобы учесть дисбаланс классов, поровну смешал Dice loss и взвешенную кросс-энтропию.</p></div>
+<div><div class="kicker">Метод</div><h2>Отбор снимков и обучение</h2><p>У каждого снимка шесть каналов. Для каждого канала я рассчитал параметры нормализации по 42 обучающим снимкам. Остальные 11 отложил для валидации.</p><p>В DeepLabV3+ я изменил первый слой EfficientNet-B5, чтобы он принимал все шесть каналов. Снимки поворачивал и отражал вместе с масками. В функции потерь поровну учёл Dice loss и взвешенную кросс-энтропию.</p></div>
 <aside><h3>IoU по классам</h3><div class="bars"><div class="bar"><span>Фон</span><div aria-hidden="true"><i style="width:86.700%"></i></div><b>0,8670</b></div><div class="bar"><span>Класс 1</span><div aria-hidden="true"><i style="width:72.930%"></i></div><b>0,7293</b></div><div class="bar"><span>Класс 2</span><div aria-hidden="true"><i style="width:51.310%"></i></div><b>0,5131</b></div></div><div class="tech">DeepLabV3+ · Rasterio</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Результат</div><p>На восстановленной выборке модель лучше всего выделяла фон. Если учесть его при усреднении, IoU вырастет с 0,6212 до 0,7031. Поэтому для оценки качества на объектах я показываю оба класса отдельно.</p></section>
+<section class="outcome"><div class="kicker">Результат</div><p>По первому классу IoU составил 0,7293, по второму — 0,5131. Фон модель распознавала лучше всего. Если включить его в среднее, получится 0,7031. В качестве основной метрики я взял среднее по двум классам объектов, 0,6212.</p></section>
 <div class="following"><span>Следующий проект</span><a href="/projects/groundcheck/">GroundCheck <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Контакты</div>
-<h2>Связаться со мной</h2>
+<h2>Контакты</h2>
+<p>Живу в Иннополисе. Могу работать удалённо или в гибридном формате до 40 часов в неделю.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
 </footer>

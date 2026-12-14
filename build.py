@@ -82,8 +82,8 @@ def render(lang,slug,title,summary,body):
 {body}
 </main>
 <footer id="contact">
-<div class="kicker">{t('Контакты|Contact')}</div>
-<h2>{t('Связаться со мной|Get in touch')}</h2>
+<h2>{t('Контакты|Contact')}</h2>
+<p>{t('Живу в Иннополисе. Могу работать удалённо или в гибридном формате до 40 часов в неделю.|I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.')}</p>
 <div class="contact-grid">{contact}</div>
 <div class="sign"><span>{name} &nbsp; / &nbsp; {t('Иннополис|Innopolis')}</span><a href="#top">{t('Наверх|Back to top')} ↑</a></div>
 </footer>
@@ -115,11 +115,11 @@ def front(lang):
 <article data-group="{p['group']}">
 <a href="{url(p,lang)}">
 <div class="art">{illustration(p)}</div>
-<div class="info"><div class="overline">{t(GROUPS[p['group']])} &nbsp; / &nbsp; {'2025' if p['slug']=='tatar' else '2026'}</div>
+<div class="info"><div class="overline">{t(GROUPS[p['group']])} &nbsp; / &nbsp; {p['year']}</div>
 <h3>{t(p['title'])} {ARROW}</h3>
 <p>{t(p['summary'])}</p></div></a></article>"""
     prs=''.join(f'<a class="pr" href="https://github.com/objectionary/{repo}/pull/{number}"><strong>{repo} #{number}</strong><span>{t(desc)}</span>{ARROW}</a>' for repo,number,desc in PR)
-    desc=t('Учусь в Университете Иннополис. Прогнозирую траты покупателей, ищу ошибки в ответах языковых моделей и работаю со спутниковыми снимками.|I study at Innopolis University. My projects cover customer spending forecasts, fact-checking language model responses and satellite imagery.')
+    desc=t('Учусь на третьем курсе Университета Иннополис. Ищу стажировку или работу младшим ML-инженером.|I’m a third-year student at Innopolis University looking for an internship or junior role in machine learning.')
     body=f"""
 <section class="hero">
 <div class="hello">
@@ -141,7 +141,7 @@ def front(lang):
 <div class="grid" id="catalog">{grid}</div>
 </section>
 <section class="section contributions" id="opensource">
-<div><div class="kicker">Open source</div><h2>Objectionary</h2><p>{t('Четыре принятых изменения в двух репозиториях. Июль 2026 года.|Four pull requests merged across two repositories in July 2026.')}</p></div>
+<div><div class="kicker">Open source</div><h2>Objectionary</h2><p>{t('В июле 2026 года разработчики lints и eoc приняли четыре моих PR.|The lints and eoc maintainers merged four of my pull requests in July 2026.')}</p></div>
 <div class="changes">{prs}</div>
 </section>"""
     render(lang,'',name+' · Machine Learning Engineer',desc,body)
@@ -157,12 +157,12 @@ def project(lang,p,i):
         chart='<div class="bars">'+''.join(f'<div class="bar"><span>{t(label)}</span><div aria-hidden="true"><i style="width:{v*100:.3f}%"></i></div><b>{t(value)}</b></div>' for label,v,value in p['rows'])+'</div>'
     repo_text={'camera':'Отчёт и измерения|Report and measurements','sciaudit':'Отчёт на GitHub|Report on GitHub','ozon':'Условие на ODS|Task on ODS'}.get(slug,'Код на GitHub|Code on GitHub')
     action=t('О задаче|The task') if slug=='ozon' else t('Метод|Method')
-    outcome=t('Открытый эксперимент|An open experiment') if slug=='ozon' else t('Результат|Findings')
+    outcome=t('Отдельный проект на данных UCI|A separate study on UCI data') if slug=='ozon' else t('Результат|Findings')
     shortlink=f'<a href="{url(PROJECTS[2],lang)}" class="under">{t("Исследование UCI|UCI study")} {NEXT}</a>' if slug=='ozon' else ''
     body=f"""
 <div class="trail"><a href="{home}#projects">{BACK} {t('Все проекты|All projects')}</a></div>
 <section class="case">
-<div><div class="kicker">{t(GROUPS[p['group']])} &nbsp;/&nbsp; {'2025' if slug=='tatar' else '2026'}</div>
+<div><div class="kicker">{t(GROUPS[p['group']])} &nbsp;/&nbsp; {p['year']}</div>
 <h1>{t(p['title'])}</h1>
 <p>{t(p['intro'])}</p>
 <div class="actions"><a class="button" href="{source(p)}">{t(repo_text)} {ARROW}</a></div></div>

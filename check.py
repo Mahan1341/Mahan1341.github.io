@@ -39,6 +39,10 @@ projects = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
 pages = {"/" + p.relative_to(SITE).as_posix().removesuffix("index.html"): Page(p)
          for p in SITE.rglob("index.html")}
 assert len(pages) == 2 * len(projects)
+assert next(item['year'] for item in projects if item['slug'] == 'segmentation') == 2025
+for prefix in ('', 'en/'):
+    detail = (SITE / prefix / 'projects/segmentation/index.html').read_text(encoding="utf-8")
+    assert 'Computer Vision &nbsp;/&nbsp; 2025' in detail
 for path, page in pages.items():
     lang = 'en' if path.startswith('/en/') else 'ru'
     assert page.lang == lang and page.headings == 1, path

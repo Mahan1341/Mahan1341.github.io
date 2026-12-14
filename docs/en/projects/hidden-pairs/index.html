@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hidden Pairs · Vladimir Garanin</title>
-<meta name="description" content="I built label-based features without leaking a row’s own label. Three SVMs placed 14th among 94 teams in a university competition.">
+<meta name="description" content="My three-SVM ensemble scored 0.94832 ROC-AUC on the private test set, placing 14th among 94 teams in a university Kaggle competition.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/hidden-pairs/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/hidden-pairs/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/hidden-pairs/">
 <meta property="og:title" content="Hidden Pairs · Vladimir Garanin">
-<meta property="og:description" content="I built label-based features without leaking a row’s own label. Three SVMs placed 14th among 94 teams in a university competition.">
+<meta property="og:description" content="My three-SVM ensemble scored 0.94832 ROC-AUC on the private test set, placing 14th among 94 teams in a university Kaggle competition.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/hidden-pairs/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">Applied ML &nbsp;/&nbsp; 2026</div>
 <h1>Hidden Pairs</h1>
-<p>The task in this university Kaggle competition was to rank examples by how likely they were to belong to the positive class. Each row had 512 numeric features.</p>
+<p>I used KMeans to build 32 prototypes per class from 512 numeric features. Fitting the prototypes on the entire training set would let each row’s label influence its own features.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/hidden-pairs-classification">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/hidden-pairs.svg" alt="" width="480" height="250"><figcaption><strong>0.94832</strong><span>Private test ROC-AUC</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>How do you build class prototypes without leaking labels?</h2><p>I split the training data into five folds. For each fold, I built class prototypes with KMeans on the other four. This kept each row’s label out of its own features.</p><p>One SVM combined five RBF kernels. Two other SVMs used PCA representations. I converted their scores to percentile ranks within each batch and combined the ranks with fixed weights.</p></div>
+<div><div class="kicker">Method</div><h2>Keeping labels out of the features</h2><p>I divided the training set into five folds. For each fold, I used prototypes fitted on the other four to compute its features.</p><p>One SVM combined five RBF kernels. For the other two I used PCA to reduce the input to 128 components. I converted each model’s scores to percentile ranks within the prediction batch.</p></div>
 <aside><h3>Rank weights</h3><div class="bars"><div class="bar"><span>D_v2</span><div aria-hidden="true"><i style="width:63.000%"></i></div><b>63%</b></div><div class="bar"><span>PCA128</span><div aria-hidden="true"><i style="width:27.000%"></i></div><b>27%</b></div><div class="bar"><span>Log_PCA128</span><div aria-hidden="true"><i style="width:10.000%"></i></div><b>10%</b></div></div><div class="tech">SVM · KMeans · PCA</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>Private test ROC-AUC was 0.94832. The team placed 14th out of 94. The repository records the original experiment and competition results.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>ROC-AUC was 0.94826 on the public split and 0.94832 on the private split. Our entry, CHIMIN, finished 14th out of 94 teams.</p></section>
 <div class="following"><span>Next project</span><a href="/en/projects/tatar/">Tatar Text Detoxification <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>

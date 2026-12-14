@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SciAudit · Vladimir Garanin</title>
-<meta name="description" content="I compared one LLM call with a retrieval agent. The agent got 9 of 12 claims right, compared with 7 for the baseline.">
+<meta name="description" content="A retrieval agent judged 9 of 12 scientific claims correctly. A single call to the same language model got 7 right.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/sciaudit/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/sciaudit/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/sciaudit/">
 <meta property="og:title" content="SciAudit · Vladimir Garanin">
-<meta property="og:description" content="I compared one LLM call with a retrieval agent. The agent got 9 of 12 claims right, compared with 7 for the baseline.">
+<meta property="og:description" content="A retrieval agent judged 9 of 12 scientific claims correctly. A single call to the same language model got 7 right.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/sciaudit/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
 <h1>SciAudit</h1>
-<p>I tested 12 claims drawn from two papers. Each claim has a reference verdict and a set of supporting passages, so I could check the conclusion and the evidence separately.</p>
+<p>One claim put the maximum spread on MMLU-Pro at 10%. The agent retrieved values of 49.9% and 68.5%. The 18.6 percentage point gap contradicted the claim, yet the agent only flagged it as an overstatement.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/LLM_proj/blob/main/report.md">Report on GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/sciaudit.svg" alt="" width="480" height="250"><figcaption><strong>9 / 12</strong><span>Correct verdicts</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>Same verdict, same evidence?</h2><p>The baseline read the paper in a single call. The agent used BM25 to retrieve passages and tables, issued a verdict and checked it against a larger set of candidates.</p><p>Both systems used the same language model. I tuned retrieval on the first paper. On the second, both systems got five of six claims right. All the improvement in verdicts came from the first paper.</p></div>
+<div><div class="kicker">Method</div><h2>Retrieving passages and tables</h2><p>I compared a single model call with a BM25 retrieval agent on 12 claims from two papers. The agent picked passages and tables, then checked its verdict against a wider selection from the same paper.</p><p>I tuned retrieval on the first paper. The agent got four of its six claims right, compared with two for the baseline. Both got five of six right on the second paper.</p></div>
 <aside><h3>What stayed the same after edits</h3><div class="bars"><div class="bar"><span>Verdict</span><div aria-hidden="true"><i style="width:93.750%"></i></div><b>15 / 16</b></div><div class="bar"><span>Evidence set</span><div aria-hidden="true"><i style="width:43.750%"></i></div><b>7 / 16</b></div></div><div class="tech">BM25 · Gemini</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>After changes to wording or layout, 15 of 16 verdicts stayed the same. The agent cited the same set of passages in only 7 cases. A stable answer could still rest on different evidence.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>I then changed the wording of a claim or the layout of the paper. In 15 of 16 trials the agent kept its verdict. It cited the same set of passages in just 7.</p></section>
 <div class="following"><span>Next project</span><a href="/en/projects/geo-satellites/">Geo Satellites <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>

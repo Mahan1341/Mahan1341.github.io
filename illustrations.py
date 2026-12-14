@@ -44,7 +44,7 @@ def image(name,body,bg,grid=True):
     art='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" stroke-linecap="round" stroke-linejoin="round">'+defs+box(0,0,480,250,bg)
     if grid: art+=box(0,0,480,250,'url(#grid)')
     art+=body+'</svg>\n'
-    (DEST/(name+'.svg')).write_text(art,encoding='utf-8')
+    (DEST/(name+'.svg')).write_text(art,encoding='utf-8',newline='\n')
 
 rng=Random(72)
 field=''

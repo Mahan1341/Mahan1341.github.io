@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калибровка камеры · Владимир Гаранин</title>
-<meta name="description" content="Измерил предмет длиной 67 мм по пяти фотографиям. На всех пяти кадрах оценка оказалась чуть выше истинной длины.">
+<meta name="description" content="На пяти фотографиях измерил один и тот же предмет длиной 67 мм. На всех пяти кадрах камера завысила длину. Средняя ошибка составила 2,64%.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/projects/camera/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/camera/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/camera/">
 <meta property="og:title" content="Калибровка камеры · Владимир Гаранин">
-<meta property="og:description" content="Измерил предмет длиной 67 мм по пяти фотографиям. На всех пяти кадрах оценка оказалась чуть выше истинной длины.">
+<meta property="og:description" content="На пяти фотографиях измерил один и тот же предмет длиной 67 мм. На всех пяти кадрах камера завысила длину. Средняя ошибка составила 2,64%.">
 <meta property="og:url" content="https://mahan1341.github.io/projects/camera/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
 <h1>Калибровка камеры</h1>
-<p>Я проверил, насколько точно можно измерить предмет длиной 67 мм на пяти фотографиях со смартфона. Масштаб задавала шахматная доска рядом с предметом.</p>
+<p>На снимках рядом с предметом видна шахматная доска с клеткой 30 мм. По ней я определял масштаб и положение камеры.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/cv-homework4/blob/main/REPORT.md">Отчёт и измерения <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/camera.svg" alt="" width="480" height="250"><figcaption><strong>2,64%</strong><span>Средняя ошибка длины</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Метод</div><h2>Можно ли измерить предмет по фотографии?</h2><p>Откалибровал камеру смартфона по снимкам шахматной доски с клеткой 30 мм. После отбора осталось 22 кадра из 26. Среднеквадратичная ошибка репроекции снизилась с 0,979 до 0,908 пикселя.</p><p>На пяти других фотографиях оценил положение камеры через solvePnP. Длину измерял на плоскости доски и сравнивал с известными 67 мм.</p></div>
+<div><div class="kicker">Метод</div><h2>От пикселей к миллиметрам</h2><p>Сначала я снял доску с разных ракурсов и откалибровал камеру в OpenCV. После отбора 22 кадров из 26 среднеквадратичная ошибка репроекции снизилась с 0,979 до 0,908 пикселя.</p><p>Для измерений взял пять других кадров. С помощью solvePnP определил положение камеры относительно доски и рассчитал расстояние между концами предмета в плоскости доски.</p></div>
 <aside><h3>Относительная ошибка по кадрам</h3><div class="bars"><div class="bar"><span>01</span><div aria-hidden="true"><i style="width:52.750%"></i></div><b>2,11%</b></div><div class="bar"><span>02</span><div aria-hidden="true"><i style="width:59.000%"></i></div><b>2,36%</b></div><div class="bar"><span>03</span><div aria-hidden="true"><i style="width:76.000%"></i></div><b>3,04%</b></div><div class="bar"><span>04</span><div aria-hidden="true"><i style="width:72.500%"></i></div><b>2,90%</b></div><div class="bar"><span>05</span><div aria-hidden="true"><i style="width:69.750%"></i></div><b>2,79%</b></div></div><div class="tech">OpenCV · solvePnP</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Результат</div><p>Оценки лежат между 68,41 и 69,04 мм. На всех пяти фотографиях ошибка одного знака. Чтобы проверить, сохраняется ли такое смещение, понадобятся объекты другой длины и больше ракурсов.</p></section>
+<section class="outcome"><div class="kicker">Результат</div><p>При фактической длине 67 мм я получил от 68,41 до 69,04 мм. На всех ракурсах оценка оказалась выше контрольного значения. Средняя относительная ошибка составила 2,64%.</p></section>
 <div class="following"><span>Следующий проект</span><a href="/projects/intercom/">Smart Intercom <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Контакты</div>
-<h2>Связаться со мной</h2>
+<h2>Контакты</h2>
+<p>Живу в Иннополисе. Могу работать удалённо или в гибридном формате до 40 часов в неделю.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
 </footer>

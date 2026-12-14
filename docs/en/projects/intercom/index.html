@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Intercom · Vladimir Garanin</title>
-<meta name="description" content="An Android emulator prototype checks a sequence of frames before reporting a face match.">
+<meta name="description" content="I connected ArcFace to an Android emulator’s video feed. The prototype checks for a face match across consecutive frames.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/intercom/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/intercom/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/intercom/">
 <meta property="og:title" content="Smart Intercom · Vladimir Garanin">
-<meta property="og:description" content="An Android emulator prototype checks a sequence of frames before reporting a face match.">
+<meta property="og:description" content="I connected ArcFace to an Android emulator’s video feed. The prototype checks for a face match across consecutive frames.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/intercom/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
 <h1>Smart Intercom</h1>
-<p>An intercom app receives a video stream. I built a local prototype to compare sequences from an Android emulator with a reference photo.</p>
+<p>The intercom app had no public API for its video feed. I ran it in an Android emulator and captured frames from the emulator window.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/smart-intercom-face-unlock">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/intercom.svg" alt="" width="480" height="250"><figcaption><strong>ArcFace</strong><span>Face recognition model</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>Does the match persist across frames?</h2><p>I captured frames from the emulator window. A pretrained ArcFace model in ONNX Runtime encoded the detected face. I processed the reference image the same way.</p><p>I compared the embeddings using cosine similarity and checked whether a match held across consecutive frames.</p></div>
+<div><div class="kicker">Method</div><h2>Comparing a face with a reference photo</h2><p>I ran a pretrained ArcFace model in ONNX Runtime. It encoded the face in each frame as a vector. I used the same model to encode the reference photo.</p><p>I compared the two vectors using cosine similarity and required a match across consecutive frames.</p></div>
 <aside><h3>Processing the video stream</h3><ol><li>Emulator frames</li><li>Face embedding</li><li>Sequence comparison</li></ol><div class="tech">ArcFace · ONNX Runtime</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>This is an emulator demonstration. I have no independent estimate of the false match rate. The reference photo and interface screenshots stay local.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>I tested the prototype in an emulator. I did not measure the false match rate. The reference photo and app screenshots stay local.</p></section>
 <div class="following"><span>Next project</span><a href="/en/projects/ozon/">Ozon E-CUP Students <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>

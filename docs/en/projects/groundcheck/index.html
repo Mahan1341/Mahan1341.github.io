@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GroundCheck · Vladimir Garanin</title>
-<meta name="description" content="Where does an answer depart from its source? GroundCheck flags individual passages and scores the full response.">
+<meta name="description" content="I fine-tuned ModernBERT to flag unsupported passages in generated answers and evaluated it on 648 responses from RAGTruth.">
 <meta name="theme-color" content="#f8f6ef">
 <link rel="canonical" href="https://mahan1341.github.io/en/projects/groundcheck/">
 <link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/groundcheck/">
 <link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/groundcheck/">
 <meta property="og:title" content="GroundCheck · Vladimir Garanin">
-<meta property="og:description" content="Where does an answer depart from its source? GroundCheck flags individual passages and scores the full response.">
+<meta property="og:description" content="I fine-tuned ModernBERT to flag unsupported passages in generated answers and evaluated it on 648 responses from RAGTruth.">
 <meta property="og:url" content="https://mahan1341.github.io/en/projects/groundcheck/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,20 +35,20 @@
 <section class="case">
 <div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
 <h1>GroundCheck</h1>
-<p>An answer can get the main point right and still misstate a number. I fine-tuned ModernBERT on RAGTruth and mapped the predictions back to the original text.</p>
+<p>In the repository example, Aster station has 12 sensors and Birch has 20. The answer assigns 20 to Aster. GroundCheck caught the error and highlighted “has twenty”, along with an unrelated “The” at the start of the sentence.</p>
 <div class="actions"><a class="button" href="https://github.com/Mahan1341/GroundCheck">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
 <figure><img src="/art/groundcheck.svg" alt="" width="480" height="250"><figcaption><strong>0.796</strong><span>Response macro-F1</span></figcaption></figure>
 </section>
 <section class="section study">
-<div><div class="kicker">Method</div><h2>Which words does the source fail to support?</h2><p>I split long answers into overlapping windows. Each window kept the full source alongside the answer tokens. I merged the token scores and mapped the flagged spans back to character offsets.</p><p>I grouped answers by source before splitting the data so that different responses to the same document stayed together. The validation split contained 648 answers from 108 sources.</p></div>
-<aside><h3>Internal validation</h3><ol><li>108 sources</li><li>648 answers</li><li>Token and response scores</li></ol><div class="tech">ModernBERT · PyTorch</div></aside>
+<div><div class="kicker">Method</div><h2>Checking long answers</h2><p>I fine-tuned ModernBERT on RAGTruth. I split long answers into overlapping windows and paired each window with the full source. Even at the end of an answer the model could still refer to the first line of the document.</p><p>Tokens in the overlap received more than one score. I merged the scores and mapped each flagged passage back to the original string. The repository includes the example input and the saved B7 output.</p></div>
+<aside><h3>RAGTruth validation</h3><ol><li>108 sources</li><li>648 answers</li><li>Same split used for model selection</li></ol><div class="tech">ModernBERT · PyTorch</div></aside>
 </section>
-<section class="outcome"><div class="kicker">Findings</div><p>The response classifier reached about 0.796 macro-F1 on the same internal split used to choose the model. Span boundaries require a separate metric. The repository includes an inference example. The release does not include B7 weights.</p></section>
+<section class="outcome"><div class="kicker">Findings</div><p>Response-level macro-F1 was about 0.796 on 648 answers from 108 sources. I also used that validation split for model selection. The score measures the verdict on the whole answer. The sensor example shows how the highlighted span can still be off.</p></section>
 <div class="following"><span>Next project</span><a href="/retail-spend-forecast/?lang=en">UCI Online Retail <span aria-hidden="true">→</span></a></div>
 </main>
 <footer id="contact">
-<div class="kicker">Contact</div>
-<h2>Get in touch</h2>
+<h2>Contact</h2>
+<p>I’m based in Innopolis and available for remote or hybrid work up to 40 hours a week.</p>
 <div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
 <div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
 </footer>
