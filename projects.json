@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "segmentation",
+    "group": "cv",
+    "title": "Сегментация снимков|Satellite segmentation",
+    "stack": "DeepLabV3+ · Rasterio",
+    "repo": "Image-segmentation-hackathon",
+    "stat": "0,6212|0.6212",
+    "label": "Средний IoU без фона|Mean foreground IoU",
+    "summary": "Обучил DeepLabV3+ на шестиканальных спутниковых снимках. Средний IoU по двум классам без фона составил 0,6212 на 11 парах снимков и масок.|A six-band satellite segmentation model reached a mean foreground IoU of 0.6212 on 11 validation pairs.",
+    "heading": "Как обучить модель на 42 снимках?|How do you train on 42 satellite images?",
+    "intro": "В архиве хакатона сохранились снимки и маски. Чтобы повторить эксперимент, я сопоставил их по геопривязке. Однозначно удалось восстановить 53 пары.|I used geospatial metadata to match satellite images with masks from a hackathon archive. I could verify 53 pairs unambiguously.",
+    "first": "Оставил 11 пар для проверки. По остальным 42 рассчитал параметры нормализации для каждого из шести каналов. При обучении поворачивал и отражал снимки вместе с масками.|I set aside 11 pairs for validation and used the remaining 42 to estimate normalization statistics for each of the six bands. I applied the same rotations and flips to each image and its mask.",
+    "second": "Адаптировал EfficientNet-B5 к шести входным каналам и использовал его в DeepLabV3+. Чтобы учесть дисбаланс классов, поровну смешал Dice loss и взвешенную кросс-энтропию.|I adapted EfficientNet-B5 to six input channels and used it as the encoder in DeepLabV3+. I balanced the classes with an equal mix of Dice loss and weighted cross-entropy.",
+    "takeaway": "На восстановленной выборке модель лучше всего выделяла фон. Если учесть его при усреднении, IoU вырастет с 0,6212 до 0,7031. Поэтому для оценки качества на объектах я показываю оба класса отдельно.|IoU was 0.2162 lower for the second foreground class than for the first. Including the background would have raised the average. I report the two foreground classes separately on this reconstructed sample.",
+    "caption": "IoU по классам|IoU by class",
+    "rows": [
+      [
+        "Фон|Background",
+        0.867,
+        "0,8670|0.8670"
+      ],
+      [
+        "Класс 1|Class 1",
+        0.7293,
+        "0,7293|0.7293"
+      ],
+      [
+        "Класс 2|Class 2",
+        0.5131,
+        "0,5131|0.5131"
+      ]
+    ]
+  },
+  {
+    "slug": "groundcheck",
+    "group": "nlp",
+    "title": "GroundCheck",
+    "stack": "ModernBERT · PyTorch",
+    "repo": "GroundCheck",
+    "stat": "0,796|0.796",
+    "label": "Macro-F1 по ответам|Response macro-F1",
+    "summary": "Где ответ языковой модели расходится с источником? GroundCheck выделяет фрагменты и оценивает ответ целиком.|Where does an answer depart from its source? GroundCheck flags individual passages and scores the full response.",
+    "heading": "Какие слова в ответе не подтверждаются источником?|Which words does the source fail to support?",
+    "intro": "Ответ может точно передавать основной смысл и ошибаться в одном числе. Для проверки таких случаев я дообучил ModernBERT на RAGTruth и сохранил привязку предсказаний к исходному тексту.|An answer can get the main point right and still misstate a number. I fine-tuned ModernBERT on RAGTruth and mapped the predictions back to the original text.",
+    "first": "Длинный ответ разбивал на перекрывающиеся фрагменты. Каждый фрагмент модель читала вместе с полным текстом источника. Затем я объединял оценки токенов и восстанавливал границы подозрительных мест в ответе.|I split long answers into overlapping windows. Each window kept the full source alongside the answer tokens. I merged the token scores and mapped the flagged spans back to character offsets.",
+    "second": "Делил данные по источникам, чтобы ответы по одному документу не попали одновременно в обучение и валидацию. В проверочной части осталось 648 ответов по 108 источникам.|I grouped answers by source before splitting the data so that different responses to the same document stayed together. The validation split contained 648 answers from 108 sources.",
+    "takeaway": "Macro-F1 около 0,796 относится к классификации целых ответов. Модель выбирал на той же внутренней выборке. Для оценки точности границ выделенных фрагментов нужна отдельная метрика. В репозитории есть пример запуска, веса B7 в него не входят.|The response classifier reached about 0.796 macro-F1 on the same internal split used to choose the model. Span boundaries require a separate metric. The repository includes an inference example. The release does not include B7 weights.",
+    "caption": "Внутренняя проверка|Internal validation",
+    "rows": [
+      "108 источников|108 sources",
+      "648 ответов|648 answers",
+      "Оценки токенов и ответов|Token and response scores"
+    ]
+  },
+  {
+    "slug": "retail",
+    "group": "ml",
+    "title": "UCI Online Retail",
+    "stack": "CatBoost · Polars",
+    "repo": "retail-spend-forecast",
+    "stat": "9 / 10",
+    "label": "Периоды с меньшей ошибкой|Periods with lower error",
+    "summary": "Добавил историю повторных покупок товаров к прогнозу трат на 30 дней. Ошибка снизилась в 9 из 10 периодов.|Adding product histories to a 30-day spend forecast lowered the error in 9 of 10 periods."
+  },
+  {
+    "slug": "sciaudit",
+    "group": "nlp",
+    "title": "SciAudit",
+    "stack": "BM25 · Gemini",
+    "repo": "LLM_proj/blob/main/report.md",
+    "stat": "9 / 12",
+    "label": "Верные оценки утверждений|Correct verdicts",
+    "summary": "Из 12 научных утверждений агент с поиском по тексту статьи верно оценил 9. Та же языковая модель за один запрос справилась с 7.|I compared one LLM call with a retrieval agent. The agent got 9 of 12 claims right, compared with 7 for the baseline.",
+    "heading": "Вердикт совпал. А доказательство?|Same verdict, same evidence?",
+    "intro": "Я проверил 12 утверждений из двух научных статей. У каждого утверждения есть эталонная оценка и фрагменты, на которые она опирается. Это позволяет отдельно проверить вывод и его обоснование.|I tested 12 claims drawn from two papers. Each claim has a reference verdict and a set of supporting passages, so I could check the conclusion and the evidence separately.",
+    "first": "В первом варианте модель получала статью и отвечала за один запрос. Во втором агент искал нужные абзацы и таблицы с помощью BM25, выдавал вердикт и перепроверял его на расширенном наборе фрагментов.|The baseline read the paper in a single call. The agent used BM25 to retrieve passages and tables, issued a verdict and checked it against a larger set of candidates.",
+    "second": "Обе системы использовали одну и ту же языковую модель. По первой статье я настраивал поиск. На второй оба подхода дали по пять правильных ответов из шести. Весь выигрыш по вердиктам пришёлся на первую статью.|Both systems used the same language model. I tuned retrieval on the first paper. On the second, both systems got five of six claims right. All the improvement in verdicts came from the first paper.",
+    "takeaway": "После перефразирования утверждений или изменения вёрстки вердикт сохранился в 15 из 16 проверок. Те же фрагменты текста агент выбрал лишь в 7 случаях. Стабильность ответа и стабильность цитирования здесь заметно различаются.|After changes to wording or layout, 15 of 16 verdicts stayed the same. The agent cited the same set of passages in only 7 cases. A stable answer could still rest on different evidence.",
+    "caption": "Что сохранилось после изменений|What stayed the same after edits",
+    "rows": [
+      [
+        "Вердикт|Verdict",
+        0.9375,
+        "15 / 16"
+      ],
+      [
+        "Набор цитат|Evidence set",
+        0.4375,
+        "7 / 16"
+      ]
+    ]
+  },
+  {
+    "slug": "geo-satellites",
+    "group": "cv",
+    "title": "Geo Satellites",
+    "stack": "ResNet101 · InceptionV3 · VGG16-BN",
+    "repo": "geo-satellite-classification",
+    "stat": "5 698|5,698",
+    "label": "Снимки для обучения|Training images",
+    "summary": "Собрал ансамбль из четырёх моделей для классификации спутниковых снимков по 20 классам.|I combined four image classifiers to distinguish 20 categories of satellite imagery.",
+    "heading": "Что меняется при повороте снимка?|What happens when the image rotates?",
+    "intro": "Один и тот же участок местности можно увидеть под разными углами. В учебном соревновании по классификации я проверял несколько поворотов одного снимка перед объединением прогнозов.|The same patch of land can appear in different orientations. In a university competition, I used rotated views before combining the classifiers’ predictions.",
+    "first": "На двух GPU дообучил две ResNet101 с разными значениями seed, InceptionV3 и VGG16-BN. Для InceptionV3 и ResNet101 усреднял вероятности по поворотам. Для VGG16-BN использовал один вариант снимка.|I fine-tuned two ResNet101 models with different seeds, InceptionV3 and VGG16-BN on two GPUs. I averaged predictions across rotations for the ResNets and Inception. VGG used a single view.",
+    "second": "После выбора конфигурации объединил 4 999 обучающих снимков и 699 валидационных для финального обучения. Итоговый прогноз получил как взвешенную сумму вероятностей четырёх моделей.|After choosing the configuration, I merged 4,999 training images with 699 validation images for the final fit. I combined the four probability vectors using a weighted average.",
+    "takeaway": "В опубликованном ноутбуке все размеченные снимки идут в финальное обучение. Поэтому по нему можно проверить состав ансамбля и процедуру прогноза, но нельзя независимо оценить точность на этих же снимках.|The published notebook fits the final model on every labelled image. It documents the ensemble and the inference procedure. Measuring accuracy on an independent split would require a separate run.",
+    "caption": "Веса моделей в ансамбле|Ensemble weights",
+    "rows": [
+      [
+        "ResNet101 · 42",
+        0.153,
+        "15,3%|15.3%"
+      ],
+      [
+        "ResNet101 · 1337",
+        0.357,
+        "35,7%|35.7%"
+      ],
+      [
+        "InceptionV3",
+        0.34,
+        "34%"
+      ],
+      [
+        "VGG16-BN",
+        0.15,
+        "15%"
+      ]
+    ]
+  },
+  {
+    "slug": "hidden-pairs",
+    "group": "ml",
+    "title": "Hidden Pairs",
+    "stack": "SVM · KMeans · PCA",
+    "repo": "hidden-pairs-classification",
+    "stat": "0,94832|0.94832",
+    "label": "ROC-AUC на закрытом тесте|Private test ROC-AUC",
+    "summary": "Построил признаки с помощью KMeans и объединил три SVM. На закрытом тесте учебного соревнования Kaggle решение заняло 14-е место из 94.|I built label-based features without leaking a row’s own label. Three SVMs placed 14th among 94 teams in a university competition.",
+    "heading": "Как строить прототипы классов без утечки меток?|How do you build class prototypes without leaking labels?",
+    "intro": "В учебном соревновании Kaggle нужно было ранжировать объекты по вероятности принадлежности к положительному классу. Для каждой строки были доступны 512 числовых признаков.|The task in this university Kaggle competition was to rank examples by how likely they were to belong to the positive class. Each row had 512 numeric features.",
+    "first": "Разбил обучающую выборку на пять частей. Для каждой части строил прототипы классов с помощью KMeans на остальных четырёх. Так метка строки не участвовала в расчёте её собственных признаков.|I split the training data into five folds. For each fold, I built class prototypes with KMeans on the other four. This kept each row’s label out of its own features.",
+    "second": "В одну SVM вошли пять RBF-ядер. Ещё две модели работали с данными после PCA. Оценки моделей перевёл в процентильные ранги внутри пакета и объединил с разными весами.|One SVM combined five RBF kernels. Two other SVMs used PCA representations. I converted their scores to percentile ranks within each batch and combined the ranks with fixed weights.",
+    "takeaway": "На закрытой части теста ROC-AUC составил 0,94832. В итоговой таблице команда заняла 14-е место из 94. В репозитории сохранены записи экспериментов и результаты соревнования.|Private test ROC-AUC was 0.94832. The team placed 14th out of 94. The repository records the original experiment and competition results.",
+    "caption": "Веса рангов|Rank weights",
+    "rows": [
+      [
+        "D_v2",
+        0.63,
+        "63%"
+      ],
+      [
+        "PCA128",
+        0.27,
+        "27%"
+      ],
+      [
+        "Log_PCA128",
+        0.1,
+        "10%"
+      ]
+    ]
+  },
+  {
+    "slug": "tatar",
+    "group": "nlp",
+    "title": "Tatar Text Detoxification",
+    "stack": "mT5 · XGBoost · Tatar2Vec",
+    "repo": "tatar-text-detoxification",
+    "stat": "600",
+    "label": "Ручные правки для сравнения|Human rewrites",
+    "summary": "Словарные правила оказались ближе к ручным правкам, чем mT5. Проверил, как часто каждый метод меняет исходный текст.|Lexical rules matched human rewrites more closely than mT5. I checked how often each method changed the original text.",
+    "heading": "Когда словарь точнее трансформера?|When do rules beat a transformer?",
+    "intro": "Для хакатона «ИИ-ЗАМАН» я учил модель убирать грубые фразы из текстов на татарском языке, сохраняя исходный смысл. Готовых пар для обучения было мало.|For the AI-ZAMAN hackathon I trained a system to remove offensive phrases from Tatar text while preserving meaning. There were few paired examples for training.",
+    "first": "В предложения из татарских новостей добавлял грубые выражения. Так собрал 200 тысяч синтетических пар и дообучил mT5-small восстанавливать исходное предложение.|I inserted offensive phrases into Tatar news sentences to create 200,000 synthetic pairs. I then fine-tuned mT5-small to recover the original sentences.",
+    "second": "После хакатона нашлись ручные правки для 600 исходных примеров. Я сравнил сохранённые ответы модели со словарными правилами, гибридным методом и простым копированием текста.|After the hackathon, human rewrites became available for the same 600 inputs. I compared the saved model outputs with rules, a hybrid method and copying the input unchanged.",
+    "takeaway": "Правила меняли 22,3% предложений, а mT5 — 88,5%. Даже простое копирование получило token F1 0,7647. Метрика хорошо отражает совпадение слов, но по ней одной нельзя судить, ушла ли токсичность.|The rules changed 22.3% of sentences, compared with 88.5% for mT5. Copying the input scored 0.7647 token F1. Word overlap alone cannot establish whether a rewrite removes toxicity.",
+    "caption": "Token F1 по ручным правкам|Token F1 against human rewrites",
+    "rows": [
+      [
+        "Правила|Rules",
+        0.7692,
+        "0,7692|0.7692"
+      ],
+      [
+        "Гибрид|Hybrid",
+        0.7685,
+        "0,7685|0.7685"
+      ],
+      [
+        "Копия|Copy",
+        0.7647,
+        "0,7647|0.7647"
+      ],
+      [
+        "mT5-small",
+        0.7095,
+        "0,7095|0.7095"
+      ]
+    ]
+  },
+  {
+    "slug": "camera",
+    "group": "cv",
+    "title": "Калибровка камеры|Camera calibration",
+    "stack": "OpenCV · solvePnP",
+    "repo": "cv-homework4/blob/main/REPORT.md",
+    "stat": "2,64%|2.64%",
+    "label": "Средняя ошибка длины|Mean relative length error",
+    "summary": "Измерил предмет длиной 67 мм по пяти фотографиям. На всех пяти кадрах оценка оказалась чуть выше истинной длины.|I measured a 67 mm object in five photos. Every estimate was slightly above the true length.",
+    "heading": "Можно ли измерить предмет по фотографии?|Can a photo double as a ruler?",
+    "intro": "Я проверил, насколько точно можно измерить предмет длиной 67 мм на пяти фотографиях со смартфона. Масштаб задавала шахматная доска рядом с предметом.|An object in a photo has a length in pixels. Converting that to millimetres requires camera parameters, the position of the plane and a known scale.",
+    "first": "Откалибровал камеру смартфона по снимкам шахматной доски с клеткой 30 мм. После отбора осталось 22 кадра из 26. Среднеквадратичная ошибка репроекции снизилась с 0,979 до 0,908 пикселя.|I calibrated a phone camera using a checkerboard with 30 mm squares. After filtering, 22 of 26 frames remained. Reprojection RMS error fell from 0.979 to 0.908 pixels.",
+    "second": "На пяти других фотографиях оценил положение камеры через solvePnP. Длину измерял на плоскости доски и сравнивал с известными 67 мм.|For five other images, I estimated the camera pose with solvePnP. I measured the object on the checkerboard plane and compared the result with its known length of 67 mm.",
+    "takeaway": "Оценки лежат между 68,41 и 69,04 мм. На всех пяти фотографиях ошибка одного знака. Чтобы проверить, сохраняется ли такое смещение, понадобятся объекты другой длины и больше ракурсов.|The estimates ranged from 68.41 to 69.04 mm. All five errors had the same sign. Testing other object lengths and more viewpoints would help establish whether the bias persists.",
+    "caption": "Относительная ошибка по кадрам|Relative error by frame",
+    "rows": [
+      [
+        "01",
+        0.5275,
+        "2,11%|2.11%"
+      ],
+      [
+        "02",
+        0.59,
+        "2,36%|2.36%"
+      ],
+      [
+        "03",
+        0.76,
+        "3,04%|3.04%"
+      ],
+      [
+        "04",
+        0.725,
+        "2,90%|2.90%"
+      ],
+      [
+        "05",
+        0.6975,
+        "2,79%|2.79%"
+      ]
+    ]
+  },
+  {
+    "slug": "intercom",
+    "group": "cv",
+    "title": "Smart Intercom",
+    "stack": "ArcFace · ONNX Runtime",
+    "repo": "smart-intercom-face-unlock",
+    "stat": "ArcFace",
+    "label": "Модель распознавания лиц|Face recognition model",
+    "summary": "Собрал прототип для эмулятора Android. Решение о совпадении лица опирается на несколько кадров подряд.|An Android emulator prototype checks a sequence of frames before reporting a face match.",
+    "heading": "Совпадает ли лицо на соседних кадрах?|Does the match persist across frames?",
+    "intro": "В приложении домофона изображение поступает видеопотоком. Я собрал локальный прототип и проверил, как использовать серию кадров для сравнения с эталонной фотографией.|An intercom app receives a video stream. I built a local prototype to compare sequences from an Android emulator with a reference photo.",
+    "first": "Кадры поступали из окна эмулятора. Для выделенного лица предобученная ArcFace в ONNX Runtime вычисляла числовое представление. Эталонное изображение обрабатывал тем же способом.|I captured frames from the emulator window. A pretrained ArcFace model in ONNX Runtime encoded the detected face. I processed the reference image the same way.",
+    "second": "Сравнивал представления по косинусному сходству и проверял, повторяется ли совпадение на нескольких последовательных кадрах.|I compared the embeddings using cosine similarity and checked whether a match held across consecutive frames.",
+    "takeaway": "Прототип проверял в эмуляторе. Частоту ложных совпадений отдельно не измерял. Эталонная фотография и снимки интерфейса остаются локальными.|This is an emulator demonstration. I have no independent estimate of the false match rate. The reference photo and interface screenshots stay local.",
+    "caption": "Обработка видеопотока|Processing the video stream",
+    "rows": [
+      "Кадры эмулятора|Emulator frames",
+      "Представление лица|Face embedding",
+      "Сравнение по серии кадров|Sequence comparison"
+    ]
+  },
+  {
+    "slug": "ozon",
+    "group": "ml",
+    "title": "Ozon E-CUP Students",
+    "stack": "Соревнование · 2026|Competition · 2026",
+    "repo": "https://ods.ai/competitions/e-cup-2026-search",
+    "stat": "30",
+    "label": "Дней в прогнозе|Forecast days",
+    "summary": "В студенческом соревновании нужно было по истории поиска и покупок предсказать сумму заказов каждого пользователя за 30 дней.|I entered a student competition to forecast future order value from search and purchase history.",
+    "heading": "Сколько будут стоить заказы за следующие 30 дней?|What will a customer’s next 30 days of orders be worth?",
+    "intro": "В третьей задаче Ozon E-CUP Students требовалось оценить будущую стоимость заказов для каждого пользователя. В открытом описании задачи указаны история поиска и покупок и горизонт прогноза в 30 дней.|In task three of Ozon E-CUP Students, the goal was to estimate future order value for each user. The public brief describes search and purchase histories and a 30-day forecast horizon.",
+    "first": "В датасете более 30 миллионов записей для 250 тысяч пользователей. В условии соревнования качество прогноза оценивается по RMSLE.|The dataset covers more than 30 million records for 250,000 users. The competition evaluates predictions with RMSLE.",
+    "second": "На этой странице приведены только сведения из открытого условия. Конкурсные данные, код и результаты экспериментов остаются закрытыми.|This page covers the public task description. Competition data, implementation and experiment results remain private.",
+    "takeaway": "Для изучения похожей задачи я сделал отдельный проект на открытых данных UCI Online Retail. В нём можно сравнить модели по датам и скачать результаты. Все цифры на странице UCI относятся к этому отдельному исследованию.|I explored a related question in a separate project using the open UCI Online Retail datasets. Its interactive charts and downloadable results refer only to that study.",
+    "caption": "Условие задачи|Public task",
+    "rows": [
+      "250 тыс. пользователей|250,000 users",
+      "Более 30 млн записей|Over 30 million records",
+      "Метрика RMSLE|RMSLE metric"
+    ]
+  }
+]

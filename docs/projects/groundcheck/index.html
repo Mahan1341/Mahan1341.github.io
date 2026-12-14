@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundCheck · Владимир Гаранин</title>
+<meta name="description" content="Где ответ языковой модели расходится с источником? GroundCheck выделяет фрагменты и оценивает ответ целиком.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/projects/groundcheck/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/groundcheck/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/groundcheck/">
+<meta property="og:title" content="GroundCheck · Владимир Гаранин">
+<meta property="og:description" content="Где ответ языковой модели расходится с источником? GroundCheck выделяет фрагменты и оценивает ответ целиком.">
+<meta property="og:url" content="https://mahan1341.github.io/projects/groundcheck/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">VG</span>Владимир Гаранин</a>
+<nav aria-label="Навигация">
+<a href="/#projects">Проекты</a>
+<a href="/#opensource">Open source</a>
+<a href="#contact">Контакты</a>
+</nav>
+<div class="languages" role="group" aria-label="Язык"><a href="/projects/groundcheck/" hreflang="ru" lang="ru" data-language="ru" aria-current="page">RU</a><a href="/en/projects/groundcheck/" hreflang="en" lang="en" data-language="en">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/#projects"><span aria-hidden="true">←</span> Все проекты</a></div>
+<section class="case">
+<div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
+<h1>GroundCheck</h1>
+<p>Ответ может точно передавать основной смысл и ошибаться в одном числе. Для проверки таких случаев я дообучил ModernBERT на RAGTruth и сохранил привязку предсказаний к исходному тексту.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/GroundCheck">Код на GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/groundcheck.svg" alt="" width="480" height="250"><figcaption><strong>0,796</strong><span>Macro-F1 по ответам</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Метод</div><h2>Какие слова в ответе не подтверждаются источником?</h2><p>Длинный ответ разбивал на перекрывающиеся фрагменты. Каждый фрагмент модель читала вместе с полным текстом источника. Затем я объединял оценки токенов и восстанавливал границы подозрительных мест в ответе.</p><p>Делил данные по источникам, чтобы ответы по одному документу не попали одновременно в обучение и валидацию. В проверочной части осталось 648 ответов по 108 источникам.</p></div>
+<aside><h3>Внутренняя проверка</h3><ol><li>108 источников</li><li>648 ответов</li><li>Оценки токенов и ответов</li></ol><div class="tech">ModernBERT · PyTorch</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Результат</div><p>Macro-F1 около 0,796 относится к классификации целых ответов. Модель выбирал на той же внутренней выборке. Для оценки точности границ выделенных фрагментов нужна отдельная метрика. В репозитории есть пример запуска, веса B7 в него не входят.</p></section>
+<div class="following"><span>Следующий проект</span><a href="/retail-spend-forecast/">UCI Online Retail <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Контакты</div>
+<h2>Связаться со мной</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
+</footer>
+</div>
+</body></html>

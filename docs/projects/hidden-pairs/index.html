@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Pairs · Владимир Гаранин</title>
+<meta name="description" content="Построил признаки с помощью KMeans и объединил три SVM. На закрытом тесте учебного соревнования Kaggle решение заняло 14-е место из 94.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/projects/hidden-pairs/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/hidden-pairs/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/hidden-pairs/">
+<meta property="og:title" content="Hidden Pairs · Владимир Гаранин">
+<meta property="og:description" content="Построил признаки с помощью KMeans и объединил три SVM. На закрытом тесте учебного соревнования Kaggle решение заняло 14-е место из 94.">
+<meta property="og:url" content="https://mahan1341.github.io/projects/hidden-pairs/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">VG</span>Владимир Гаранин</a>
+<nav aria-label="Навигация">
+<a href="/#projects">Проекты</a>
+<a href="/#opensource">Open source</a>
+<a href="#contact">Контакты</a>
+</nav>
+<div class="languages" role="group" aria-label="Язык"><a href="/projects/hidden-pairs/" hreflang="ru" lang="ru" data-language="ru" aria-current="page">RU</a><a href="/en/projects/hidden-pairs/" hreflang="en" lang="en" data-language="en">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/#projects"><span aria-hidden="true">←</span> Все проекты</a></div>
+<section class="case">
+<div><div class="kicker">Applied ML &nbsp;/&nbsp; 2026</div>
+<h1>Hidden Pairs</h1>
+<p>В учебном соревновании Kaggle нужно было ранжировать объекты по вероятности принадлежности к положительному классу. Для каждой строки были доступны 512 числовых признаков.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/hidden-pairs-classification">Код на GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/hidden-pairs.svg" alt="" width="480" height="250"><figcaption><strong>0,94832</strong><span>ROC-AUC на закрытом тесте</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Метод</div><h2>Как строить прототипы классов без утечки меток?</h2><p>Разбил обучающую выборку на пять частей. Для каждой части строил прототипы классов с помощью KMeans на остальных четырёх. Так метка строки не участвовала в расчёте её собственных признаков.</p><p>В одну SVM вошли пять RBF-ядер. Ещё две модели работали с данными после PCA. Оценки моделей перевёл в процентильные ранги внутри пакета и объединил с разными весами.</p></div>
+<aside><h3>Веса рангов</h3><div class="bars"><div class="bar"><span>D_v2</span><div aria-hidden="true"><i style="width:63.000%"></i></div><b>63%</b></div><div class="bar"><span>PCA128</span><div aria-hidden="true"><i style="width:27.000%"></i></div><b>27%</b></div><div class="bar"><span>Log_PCA128</span><div aria-hidden="true"><i style="width:10.000%"></i></div><b>10%</b></div></div><div class="tech">SVM · KMeans · PCA</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Результат</div><p>На закрытой части теста ROC-AUC составил 0,94832. В итоговой таблице команда заняла 14-е место из 94. В репозитории сохранены записи экспериментов и результаты соревнования.</p></section>
+<div class="following"><span>Следующий проект</span><a href="/projects/tatar/">Tatar Text Detoxification <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Контакты</div>
+<h2>Связаться со мной</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
+</footer>
+</div>
+</body></html>

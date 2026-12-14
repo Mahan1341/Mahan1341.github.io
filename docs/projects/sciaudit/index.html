@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciAudit · Владимир Гаранин</title>
+<meta name="description" content="Из 12 научных утверждений агент с поиском по тексту статьи верно оценил 9. Та же языковая модель за один запрос справилась с 7.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/projects/sciaudit/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/sciaudit/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/sciaudit/">
+<meta property="og:title" content="SciAudit · Владимир Гаранин">
+<meta property="og:description" content="Из 12 научных утверждений агент с поиском по тексту статьи верно оценил 9. Та же языковая модель за один запрос справилась с 7.">
+<meta property="og:url" content="https://mahan1341.github.io/projects/sciaudit/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">VG</span>Владимир Гаранин</a>
+<nav aria-label="Навигация">
+<a href="/#projects">Проекты</a>
+<a href="/#opensource">Open source</a>
+<a href="#contact">Контакты</a>
+</nav>
+<div class="languages" role="group" aria-label="Язык"><a href="/projects/sciaudit/" hreflang="ru" lang="ru" data-language="ru" aria-current="page">RU</a><a href="/en/projects/sciaudit/" hreflang="en" lang="en" data-language="en">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/#projects"><span aria-hidden="true">←</span> Все проекты</a></div>
+<section class="case">
+<div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
+<h1>SciAudit</h1>
+<p>Я проверил 12 утверждений из двух научных статей. У каждого утверждения есть эталонная оценка и фрагменты, на которые она опирается. Это позволяет отдельно проверить вывод и его обоснование.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/LLM_proj/blob/main/report.md">Отчёт на GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/sciaudit.svg" alt="" width="480" height="250"><figcaption><strong>9 / 12</strong><span>Верные оценки утверждений</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Метод</div><h2>Вердикт совпал. А доказательство?</h2><p>В первом варианте модель получала статью и отвечала за один запрос. Во втором агент искал нужные абзацы и таблицы с помощью BM25, выдавал вердикт и перепроверял его на расширенном наборе фрагментов.</p><p>Обе системы использовали одну и ту же языковую модель. По первой статье я настраивал поиск. На второй оба подхода дали по пять правильных ответов из шести. Весь выигрыш по вердиктам пришёлся на первую статью.</p></div>
+<aside><h3>Что сохранилось после изменений</h3><div class="bars"><div class="bar"><span>Вердикт</span><div aria-hidden="true"><i style="width:93.750%"></i></div><b>15 / 16</b></div><div class="bar"><span>Набор цитат</span><div aria-hidden="true"><i style="width:43.750%"></i></div><b>7 / 16</b></div></div><div class="tech">BM25 · Gemini</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Результат</div><p>После перефразирования утверждений или изменения вёрстки вердикт сохранился в 15 из 16 проверок. Те же фрагменты текста агент выбрал лишь в 7 случаях. Стабильность ответа и стабильность цитирования здесь заметно различаются.</p></section>
+<div class="following"><span>Следующий проект</span><a href="/projects/geo-satellites/">Geo Satellites <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Контакты</div>
+<h2>Связаться со мной</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
+</footer>
+</div>
+</body></html>

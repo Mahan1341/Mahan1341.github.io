@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatar Text Detoxification · Vladimir Garanin</title>
+<meta name="description" content="Lexical rules matched human rewrites more closely than mT5. I checked how often each method changed the original text.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/en/projects/tatar/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/tatar/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/tatar/">
+<meta property="og:title" content="Tatar Text Detoxification · Vladimir Garanin">
+<meta property="og:description" content="Lexical rules matched human rewrites more closely than mT5. I checked how often each method changed the original text.">
+<meta property="og:url" content="https://mahan1341.github.io/en/projects/tatar/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/en/"><span class="logo" aria-hidden="true">VG</span>Vladimir Garanin</a>
+<nav aria-label="Navigation">
+<a href="/en/#projects">Projects</a>
+<a href="/en/#opensource">Open source</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="languages" role="group" aria-label="Language"><a href="/projects/tatar/" hreflang="ru" lang="ru" data-language="ru">RU</a><a href="/en/projects/tatar/" hreflang="en" lang="en" data-language="en" aria-current="page">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/en/#projects"><span aria-hidden="true">←</span> All projects</a></div>
+<section class="case">
+<div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2025</div>
+<h1>Tatar Text Detoxification</h1>
+<p>For the AI-ZAMAN hackathon I trained a system to remove offensive phrases from Tatar text while preserving meaning. There were few paired examples for training.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/tatar-text-detoxification">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/tatar.svg" alt="" width="480" height="250"><figcaption><strong>600</strong><span>Human rewrites</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Method</div><h2>When do rules beat a transformer?</h2><p>I inserted offensive phrases into Tatar news sentences to create 200,000 synthetic pairs. I then fine-tuned mT5-small to recover the original sentences.</p><p>After the hackathon, human rewrites became available for the same 600 inputs. I compared the saved model outputs with rules, a hybrid method and copying the input unchanged.</p></div>
+<aside><h3>Token F1 against human rewrites</h3><div class="bars"><div class="bar"><span>Rules</span><div aria-hidden="true"><i style="width:76.920%"></i></div><b>0.7692</b></div><div class="bar"><span>Hybrid</span><div aria-hidden="true"><i style="width:76.850%"></i></div><b>0.7685</b></div><div class="bar"><span>Copy</span><div aria-hidden="true"><i style="width:76.470%"></i></div><b>0.7647</b></div><div class="bar"><span>mT5-small</span><div aria-hidden="true"><i style="width:70.950%"></i></div><b>0.7095</b></div></div><div class="tech">mT5 · XGBoost · Tatar2Vec</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Findings</div><p>The rules changed 22.3% of sentences, compared with 88.5% for mT5. Copying the input scored 0.7647 token F1. Word overlap alone cannot establish whether a rewrite removes toxicity.</p></section>
+<div class="following"><span>Next project</span><a href="/en/projects/camera/">Camera calibration <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Contact</div>
+<h2>Get in touch</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
+</body></html>

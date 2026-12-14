@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo Satellites · Vladimir Garanin</title>
+<meta name="description" content="I combined four image classifiers to distinguish 20 categories of satellite imagery.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/en/projects/geo-satellites/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/geo-satellites/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/geo-satellites/">
+<meta property="og:title" content="Geo Satellites · Vladimir Garanin">
+<meta property="og:description" content="I combined four image classifiers to distinguish 20 categories of satellite imagery.">
+<meta property="og:url" content="https://mahan1341.github.io/en/projects/geo-satellites/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/en/"><span class="logo" aria-hidden="true">VG</span>Vladimir Garanin</a>
+<nav aria-label="Navigation">
+<a href="/en/#projects">Projects</a>
+<a href="/en/#opensource">Open source</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="languages" role="group" aria-label="Language"><a href="/projects/geo-satellites/" hreflang="ru" lang="ru" data-language="ru">RU</a><a href="/en/projects/geo-satellites/" hreflang="en" lang="en" data-language="en" aria-current="page">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/en/#projects"><span aria-hidden="true">←</span> All projects</a></div>
+<section class="case">
+<div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
+<h1>Geo Satellites</h1>
+<p>The same patch of land can appear in different orientations. In a university competition, I used rotated views before combining the classifiers’ predictions.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/geo-satellite-classification">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/geo-satellites.svg" alt="" width="480" height="250"><figcaption><strong>5,698</strong><span>Training images</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Method</div><h2>What happens when the image rotates?</h2><p>I fine-tuned two ResNet101 models with different seeds, InceptionV3 and VGG16-BN on two GPUs. I averaged predictions across rotations for the ResNets and Inception. VGG used a single view.</p><p>After choosing the configuration, I merged 4,999 training images with 699 validation images for the final fit. I combined the four probability vectors using a weighted average.</p></div>
+<aside><h3>Ensemble weights</h3><div class="bars"><div class="bar"><span>ResNet101 · 42</span><div aria-hidden="true"><i style="width:15.300%"></i></div><b>15.3%</b></div><div class="bar"><span>ResNet101 · 1337</span><div aria-hidden="true"><i style="width:35.700%"></i></div><b>35.7%</b></div><div class="bar"><span>InceptionV3</span><div aria-hidden="true"><i style="width:34.000%"></i></div><b>34%</b></div><div class="bar"><span>VGG16-BN</span><div aria-hidden="true"><i style="width:15.000%"></i></div><b>15%</b></div></div><div class="tech">ResNet101 · InceptionV3 · VGG16-BN</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Findings</div><p>The published notebook fits the final model on every labelled image. It documents the ensemble and the inference procedure. Measuring accuracy on an independent split would require a separate run.</p></section>
+<div class="following"><span>Next project</span><a href="/en/projects/hidden-pairs/">Hidden Pairs <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Contact</div>
+<h2>Get in touch</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
+</body></html>

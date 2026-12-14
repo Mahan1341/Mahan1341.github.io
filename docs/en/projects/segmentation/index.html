@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite segmentation · Vladimir Garanin</title>
+<meta name="description" content="A six-band satellite segmentation model reached a mean foreground IoU of 0.6212 on 11 validation pairs.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/en/projects/segmentation/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/segmentation/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/segmentation/">
+<meta property="og:title" content="Satellite segmentation · Vladimir Garanin">
+<meta property="og:description" content="A six-band satellite segmentation model reached a mean foreground IoU of 0.6212 on 11 validation pairs.">
+<meta property="og:url" content="https://mahan1341.github.io/en/projects/segmentation/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/en/"><span class="logo" aria-hidden="true">VG</span>Vladimir Garanin</a>
+<nav aria-label="Navigation">
+<a href="/en/#projects">Projects</a>
+<a href="/en/#opensource">Open source</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="languages" role="group" aria-label="Language"><a href="/projects/segmentation/" hreflang="ru" lang="ru" data-language="ru">RU</a><a href="/en/projects/segmentation/" hreflang="en" lang="en" data-language="en" aria-current="page">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/en/#projects"><span aria-hidden="true">←</span> All projects</a></div>
+<section class="case">
+<div><div class="kicker">Computer Vision &nbsp;/&nbsp; 2026</div>
+<h1>Satellite segmentation</h1>
+<p>I used geospatial metadata to match satellite images with masks from a hackathon archive. I could verify 53 pairs unambiguously.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/Image-segmentation-hackathon">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/segmentation.svg" alt="" width="480" height="250"><figcaption><strong>0.6212</strong><span>Mean foreground IoU</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Method</div><h2>How do you train on 42 satellite images?</h2><p>I set aside 11 pairs for validation and used the remaining 42 to estimate normalization statistics for each of the six bands. I applied the same rotations and flips to each image and its mask.</p><p>I adapted EfficientNet-B5 to six input channels and used it as the encoder in DeepLabV3+. I balanced the classes with an equal mix of Dice loss and weighted cross-entropy.</p></div>
+<aside><h3>IoU by class</h3><div class="bars"><div class="bar"><span>Background</span><div aria-hidden="true"><i style="width:86.700%"></i></div><b>0.8670</b></div><div class="bar"><span>Class 1</span><div aria-hidden="true"><i style="width:72.930%"></i></div><b>0.7293</b></div><div class="bar"><span>Class 2</span><div aria-hidden="true"><i style="width:51.310%"></i></div><b>0.5131</b></div></div><div class="tech">DeepLabV3+ · Rasterio</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Findings</div><p>IoU was 0.2162 lower for the second foreground class than for the first. Including the background would have raised the average. I report the two foreground classes separately on this reconstructed sample.</p></section>
+<div class="following"><span>Next project</span><a href="/en/projects/groundcheck/">GroundCheck <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Contact</div>
+<h2>Get in touch</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
+</body></html>

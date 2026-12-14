@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciAudit · Vladimir Garanin</title>
+<meta name="description" content="I compared one LLM call with a retrieval agent. The agent got 9 of 12 claims right, compared with 7 for the baseline.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/en/projects/sciaudit/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/sciaudit/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/sciaudit/">
+<meta property="og:title" content="SciAudit · Vladimir Garanin">
+<meta property="og:description" content="I compared one LLM call with a retrieval agent. The agent got 9 of 12 claims right, compared with 7 for the baseline.">
+<meta property="og:url" content="https://mahan1341.github.io/en/projects/sciaudit/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/en/"><span class="logo" aria-hidden="true">VG</span>Vladimir Garanin</a>
+<nav aria-label="Navigation">
+<a href="/en/#projects">Projects</a>
+<a href="/en/#opensource">Open source</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="languages" role="group" aria-label="Language"><a href="/projects/sciaudit/" hreflang="ru" lang="ru" data-language="ru">RU</a><a href="/en/projects/sciaudit/" hreflang="en" lang="en" data-language="en" aria-current="page">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/en/#projects"><span aria-hidden="true">←</span> All projects</a></div>
+<section class="case">
+<div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
+<h1>SciAudit</h1>
+<p>I tested 12 claims drawn from two papers. Each claim has a reference verdict and a set of supporting passages, so I could check the conclusion and the evidence separately.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/LLM_proj/blob/main/report.md">Report on GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/sciaudit.svg" alt="" width="480" height="250"><figcaption><strong>9 / 12</strong><span>Correct verdicts</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Method</div><h2>Same verdict, same evidence?</h2><p>The baseline read the paper in a single call. The agent used BM25 to retrieve passages and tables, issued a verdict and checked it against a larger set of candidates.</p><p>Both systems used the same language model. I tuned retrieval on the first paper. On the second, both systems got five of six claims right. All the improvement in verdicts came from the first paper.</p></div>
+<aside><h3>What stayed the same after edits</h3><div class="bars"><div class="bar"><span>Verdict</span><div aria-hidden="true"><i style="width:93.750%"></i></div><b>15 / 16</b></div><div class="bar"><span>Evidence set</span><div aria-hidden="true"><i style="width:43.750%"></i></div><b>7 / 16</b></div></div><div class="tech">BM25 · Gemini</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Findings</div><p>After changes to wording or layout, 15 of 16 verdicts stayed the same. The agent cited the same set of passages in only 7 cases. A stable answer could still rest on different evidence.</p></section>
+<div class="following"><span>Next project</span><a href="/en/projects/geo-satellites/">Geo Satellites <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Contact</div>
+<h2>Get in touch</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
+</body></html>

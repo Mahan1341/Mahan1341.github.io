@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundCheck · Vladimir Garanin</title>
+<meta name="description" content="Where does an answer depart from its source? GroundCheck flags individual passages and scores the full response.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/en/projects/groundcheck/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/groundcheck/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/groundcheck/">
+<meta property="og:title" content="GroundCheck · Vladimir Garanin">
+<meta property="og:description" content="Where does an answer depart from its source? GroundCheck flags individual passages and scores the full response.">
+<meta property="og:url" content="https://mahan1341.github.io/en/projects/groundcheck/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/en/"><span class="logo" aria-hidden="true">VG</span>Vladimir Garanin</a>
+<nav aria-label="Navigation">
+<a href="/en/#projects">Projects</a>
+<a href="/en/#opensource">Open source</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="languages" role="group" aria-label="Language"><a href="/projects/groundcheck/" hreflang="ru" lang="ru" data-language="ru">RU</a><a href="/en/projects/groundcheck/" hreflang="en" lang="en" data-language="en" aria-current="page">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/en/#projects"><span aria-hidden="true">←</span> All projects</a></div>
+<section class="case">
+<div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2026</div>
+<h1>GroundCheck</h1>
+<p>An answer can get the main point right and still misstate a number. I fine-tuned ModernBERT on RAGTruth and mapped the predictions back to the original text.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/GroundCheck">Code on GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/groundcheck.svg" alt="" width="480" height="250"><figcaption><strong>0.796</strong><span>Response macro-F1</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Method</div><h2>Which words does the source fail to support?</h2><p>I split long answers into overlapping windows. Each window kept the full source alongside the answer tokens. I merged the token scores and mapped the flagged spans back to character offsets.</p><p>I grouped answers by source before splitting the data so that different responses to the same document stayed together. The validation split contained 648 answers from 108 sources.</p></div>
+<aside><h3>Internal validation</h3><ol><li>108 sources</li><li>648 answers</li><li>Token and response scores</li></ol><div class="tech">ModernBERT · PyTorch</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Findings</div><p>The response classifier reached about 0.796 macro-F1 on the same internal split used to choose the model. Span boundaries require a separate metric. The repository includes an inference example. The release does not include B7 weights.</p></section>
+<div class="following"><span>Next project</span><a href="/retail-spend-forecast/?lang=en">UCI Online Retail <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Contact</div>
+<h2>Get in touch</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Vladimir Garanin &nbsp; / &nbsp; Innopolis</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</div>
+</body></html>

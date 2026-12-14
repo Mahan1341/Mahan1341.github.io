@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatar Text Detoxification · Владимир Гаранин</title>
+<meta name="description" content="Словарные правила оказались ближе к ручным правкам, чем mT5. Проверил, как часто каждый метод меняет исходный текст.">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="canonical" href="https://mahan1341.github.io/projects/tatar/">
+<link rel="alternate" hreflang="ru" href="https://mahan1341.github.io/projects/tatar/">
+<link rel="alternate" hreflang="en" href="https://mahan1341.github.io/en/projects/tatar/">
+<meta property="og:title" content="Tatar Text Detoxification · Владимир Гаранин">
+<meta property="og:description" content="Словарные правила оказались ближе к ручным правкам, чем mT5. Проверил, как часто каждый метод меняет исходный текст.">
+<meta property="og:url" content="https://mahan1341.github.io/projects/tatar/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<div class="wrap">
+<header>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">VG</span>Владимир Гаранин</a>
+<nav aria-label="Навигация">
+<a href="/#projects">Проекты</a>
+<a href="/#opensource">Open source</a>
+<a href="#contact">Контакты</a>
+</nav>
+<div class="languages" role="group" aria-label="Язык"><a href="/projects/tatar/" hreflang="ru" lang="ru" data-language="ru" aria-current="page">RU</a><a href="/en/projects/tatar/" hreflang="en" lang="en" data-language="en">EN</a></div>
+</header>
+<main id="main">
+
+<div class="trail"><a href="/#projects"><span aria-hidden="true">←</span> Все проекты</a></div>
+<section class="case">
+<div><div class="kicker">NLP / LLM &nbsp;/&nbsp; 2025</div>
+<h1>Tatar Text Detoxification</h1>
+<p>Для хакатона «ИИ-ЗАМАН» я учил модель убирать грубые фразы из текстов на татарском языке, сохраняя исходный смысл. Готовых пар для обучения было мало.</p>
+<div class="actions"><a class="button" href="https://github.com/Mahan1341/tatar-text-detoxification">Код на GitHub <span aria-hidden="true">↗</span></a></div></div>
+<figure><img src="/art/tatar.svg" alt="" width="480" height="250"><figcaption><strong>600</strong><span>Ручные правки для сравнения</span></figcaption></figure>
+</section>
+<section class="section study">
+<div><div class="kicker">Метод</div><h2>Когда словарь точнее трансформера?</h2><p>В предложения из татарских новостей добавлял грубые выражения. Так собрал 200 тысяч синтетических пар и дообучил mT5-small восстанавливать исходное предложение.</p><p>После хакатона нашлись ручные правки для 600 исходных примеров. Я сравнил сохранённые ответы модели со словарными правилами, гибридным методом и простым копированием текста.</p></div>
+<aside><h3>Token F1 по ручным правкам</h3><div class="bars"><div class="bar"><span>Правила</span><div aria-hidden="true"><i style="width:76.920%"></i></div><b>0,7692</b></div><div class="bar"><span>Гибрид</span><div aria-hidden="true"><i style="width:76.850%"></i></div><b>0,7685</b></div><div class="bar"><span>Копия</span><div aria-hidden="true"><i style="width:76.470%"></i></div><b>0,7647</b></div><div class="bar"><span>mT5-small</span><div aria-hidden="true"><i style="width:70.950%"></i></div><b>0,7095</b></div></div><div class="tech">mT5 · XGBoost · Tatar2Vec</div></aside>
+</section>
+<section class="outcome"><div class="kicker">Результат</div><p>Правила меняли 22,3% предложений, а mT5 — 88,5%. Даже простое копирование получило token F1 0,7647. Метрика хорошо отражает совпадение слов, но по ней одной нельзя судить, ушла ли токсичность.</p></section>
+<div class="following"><span>Следующий проект</span><a href="/projects/camera/">Калибровка камеры <span aria-hidden="true">→</span></a></div>
+</main>
+<footer id="contact">
+<div class="kicker">Контакты</div>
+<h2>Связаться со мной</h2>
+<div class="contact-grid"><a href="https://github.com/Mahan1341"><small>GitHub</small><span>Mahan1341 <span aria-hidden="true">↗</span></span></a><a href="https://t.me/mahan1341"><small>Telegram</small><span>@mahan1341 <span aria-hidden="true">↗</span></span></a><a href="mailto:v.garanin@innopolis.university"><small>Email</small><span>v.garanin@innopolis.university <span aria-hidden="true">↗</span></span></a></div>
+<div class="sign"><span>Владимир Гаранин &nbsp; / &nbsp; Иннополис</span><a href="#top">Наверх ↑</a></div>
+</footer>
+</div>
+</body></html>
